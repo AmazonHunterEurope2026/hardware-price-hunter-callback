@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hardware Price Hunter - OAuth</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 650px;
+      margin: 40px auto;
+      padding: 20px;
+      line-height: 1.5;
+    }
+    pre {
+      overflow-wrap: anywhere;
+      white-space: pre-wrap;
+      background: #eee;
+      padding: 12px;
+      border-radius: 6px;
+    }
+    button {
+      padding: 10px 16px;
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+  <h2>Hardware Price Hunter</h2>
+  <p id="status">Controllo della risposta OAuth...</p>
+
+  <div id="result" hidden>
+    <h3>Codice di autorizzazione</h3>
+    <pre id="code"></pre>
+    <button id="copyCode">Copia codice</button>
+
+    <h3>Stato (state)</h3>
+    <pre id="state"></pre>
+    <button id="copyState">Copia state</button>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(location.search);
+    const code = params.get("code");
+    const state = params.get("state");
+    const error = params.get("error");
+
+    const status = document.getElementById("status");
+
+    if (error) {
+      status.textContent = "Autorizzazione non riuscita: " + error;
+    } else if (code && state) {
+      document.getElementById("code").textContent = code;
+      document.getElementById("state").textContent = state;
+      document.getElementById("result").hidden = false;
+      status.textContent =
+        "Risposta ricevuta. Non condividere questi codici.";
+    } else {
+      status.textContent =
+        "Nessun codice OAuth ricevuto. Questa pagina è pronta.";
+    }
+
+    document.getElementById("copyCode").onclick = async () => {
+      await navigator.clipboard.writeText(code);
+    };
+
+    document.getElementById("copyState").onclick = async () => {
+      await navigator.clipboard.writeText(state);
+    };
+  </script>
+</body>
+</html>
